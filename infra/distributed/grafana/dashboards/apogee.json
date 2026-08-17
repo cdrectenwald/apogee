@@ -1,0 +1,16 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {"type":"timeseries","title":"Rolling average latency by prompt version","datasource":{"uid":"apogee-trino","type":"trino-datasource"},"targets":[{"refId":"A","rawSql":"SELECT window_start AS time, prompt_version AS metric, avg_latency_ms AS value FROM iceberg.apogee.model_metrics_5m ORDER BY 1"}],"gridPos":{"h":9,"w":12,"x":0,"y":0}},
+    {"type":"timeseries","title":"Cost per request","datasource":{"uid":"apogee-trino","type":"trino-datasource"},"targets":[{"refId":"A","rawSql":"SELECT window_start AS time, prompt_version AS metric, cost_per_request AS value FROM iceberg.apogee.model_metrics_5m ORDER BY 1"}],"gridPos":{"h":9,"w":12,"x":12,"y":0}},
+    {"type":"timeseries","title":"Groundedness","datasource":{"uid":"apogee-trino","type":"trino-datasource"},"targets":[{"refId":"A","rawSql":"SELECT window_start AS time, prompt_version AS metric, avg_groundedness AS value FROM iceberg.apogee.model_metrics_5m ORDER BY 1"}],"gridPos":{"h":9,"w":12,"x":0,"y":9}},
+    {"type":"stat","title":"Request count","datasource":{"uid":"apogee-trino","type":"trino-datasource"},"targets":[{"refId":"A","rawSql":"SELECT count(*) AS value FROM iceberg.apogee.llm_requests"}],"gridPos":{"h":9,"w":12,"x":12,"y":9}}
+  ],
+  "schemaVersion": 41,
+  "tags": ["ai-observability", "streaming"],
+  "time": {"from":"now-6h","to":"now"},
+  "title": "Apogee AI Observability",
+  "uid": "apogee-ai-observability",
+  "version": 1
+}

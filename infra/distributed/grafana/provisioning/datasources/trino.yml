@@ -1,0 +1,12 @@
+apiVersion: 1
+datasources:
+  - name: Apogee Trino
+    uid: apogee-trino
+    type: trino-datasource
+    access: proxy
+    url: http://trino:8080
+    jsonData:
+      catalog: iceberg
+      schema: apogee
+      username: grafana
+    isDefault: true

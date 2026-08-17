@@ -1,0 +1,21 @@
+metrics:
+  request_count:
+    description: Unique model requests after idempotent ingestion.
+    expression: count_distinct(request_id)
+    dimensions: [model_name, prompt_version, tenant_id, window_start]
+  p95_latency_ms:
+    description: Event-time p95 end-to-end model request latency.
+    expression: quantile_cont(latency_ms, 0.95)
+    dimensions: [model_name, prompt_version, window_start]
+  cost_per_request:
+    description: Mean provider cost per unique request.
+    expression: sum(cost_usd) / count_distinct(request_id)
+    dimensions: [model_name, prompt_version, tenant_id, window_start]
+  groundedness:
+    description: Mean evaluation score for answer support by supplied context.
+    expression: avg(groundedness_score)
+    dimensions: [model_name, prompt_version, window_start]
+  error_rate:
+    description: Share of requests with a server-side failure status.
+    expression: count_if(status_code >= 500) / count_distinct(request_id)
+    dimensions: [model_name, prompt_version, window_start]

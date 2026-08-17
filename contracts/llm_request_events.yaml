@@ -1,0 +1,27 @@
+name: llm_request_events
+owner: ai-platform@example.com
+version: 1
+primary_key: request_id
+freshness:
+  event_time_column: event_ts
+  ingest_time_column: ingest_ts
+  target_seconds: 60
+fields:
+  request_id: {type: string, nullable: false}
+  trace_id: {type: string, nullable: true}
+  tenant_id: {type: string, nullable: true}
+  event_ts: {type: timestamp, nullable: true}
+  ingest_ts: {type: timestamp, nullable: false}
+  model_name: {type: string, nullable: true}
+  prompt_version: {type: string, nullable: true}
+  input_tokens: {type: integer, nullable: true}
+  output_tokens: {type: integer, nullable: true}
+  latency_ms: {type: float, nullable: true}
+  cost_usd: {type: float, nullable: true}
+  quality_score: {type: float, nullable: true}
+  groundedness_score: {type: float, nullable: true}
+  status_code: {type: integer, nullable: true}
+  quarantine: {type: boolean, nullable: false}
+  quarantine_reason: {type: string, nullable: true}
+  event_date: {type: date, nullable: false}
+breaking_change_policy: major_version_required
